@@ -1,4 +1,4 @@
-<title>{{TITULO}}</title>
+<title>Recuperatorio ASO II</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,6 +345,7 @@ function hubInit() {
     view.innerHTML = `<div class="wrap wide">
       <div><div class="eyebrow">${esc(CFG.materia)}</div><h1>${esc(CFG.titularInicio || CFG.titulo)}</h1></div>
       <p class="lede">${esc(CFG.ledeInicio || "Quiz primero, en frío. Después releés sólo lo que fallaste: cada pregunta errada te lleva a su sección del resumen.")}</p>
+      ${(CFG.enlaces || []).map(l => `<a href="${esc(l.url)}" class="todo"><span class="k">${esc(l.k || "↗")}</span><span class="t"><b>${esc(l.texto)}</b><br><span class="small muted">${esc(l.desc || "")}</span></span><span>→</span></a>`).join("")}
       <section class="today"><h2>Para ahora</h2>
         ${sug.length ? sug.map((s, i) => `<a href="#quiz" class="todo" data-act="${i}"><span class="k">${s.k}</span><span class="t"><b>${esc(s.t)}</b><br><span class="small muted">${esc(s.s)}</span></span><span>→</span></a>`).join("") : `<div class="empty">Todavía no hay unidades cargadas.</div>`}
       </section>

@@ -1,0 +1,864 @@
+<title>Esquemas ASO II</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, dense and ordered
+   IDEA a printed reference sheet per module: each topic drawn as the structure it really has (nesting, flow, comparison)
+   PICTURE the module map at the top + one diagram per topic (trees, flows, columns)
+   COLOUR deep sea header band, white ground, sky blue structure, signal pink for traps
+   TYPE Hanken Grotesk 300 display + Hanken Grotesk text
+   LAYOUT header band with module tabs; one module at a time, schemes in a two-column flow on laptop, one on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0d1b2a,#e8eef5);--mute:light-dark(#4a5a6b,#9fb0c2);
+--sea:#0a2540;--sky:light-dark(#1f7fc4,#8fd3ff);--skyb:light-dark(#e7f3fc,#12304a);--line:light-dark(#c9dbea,#24435f);
+--pink:light-dark(#d6336c,#ff7aa2);--pinkb:light-dark(#fdeaf1,#3a1626);--card:light-dark(#f6f9fc,#0f1e2e);
+--ok:light-dark(#1d7a4c,#6fe0a6);--okb:light-dark(#e6f5ec,#12301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--sea);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:0}
+h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+header p{margin:0 0 18px;color:#b9d7ee;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{font:inherit;font-size:15px;background:transparent;color:#cfe6f7;border:0;border-radius:10px 10px 0 0;padding:10px 14px 12px;cursor:pointer;white-space:nowrap;min-height:44px}
+nav button b{font-weight:700;margin-right:6px}
+nav button:hover{background:#13375c}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:26px 60px}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:22px}
+.mhead h2{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.mhead .q{color:var(--mute);margin:4px 0 0;max-width:72ch}
+.map{display:flex;flex-wrap:wrap;gap:8px}
+.map a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+.map a:hover{border-color:var(--sky);color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.sch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;scroll-margin-top:70px}
+.sch.w{grid-column:1/-1}
+.sch h3{font-size:20px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.sch .why{color:var(--mute);margin:0 0 14px;font-size:15px}
+.sch h4{font-size:15px;margin:14px 0 6px;color:var(--sky)}
+ul{margin:4px 0;padding-left:20px}li{margin:2px 0}
+.box{border:1.5px solid var(--sky);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.box>.t{font-weight:700;color:var(--sky);font-size:15px;margin-bottom:4px}
+.box .d{font-size:14.5px}
+.nest .box .box{margin-top:8px;border-style:solid;border-color:var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.cols.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.col h5{margin:0 0 4px;font-size:16px}
+.col.p{border-top-color:var(--pink)}
+.col.g{border-top-color:var(--ok)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;counter-reset:st}
+.flow .st{flex:1 1 140px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;position:relative;margin:0 14px 10px 0}
+.flow .st::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:var(--bg);font-weight:700;font-size:12px;margin-right:6px}
+.flow .st::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--sky);font-weight:700}
+.flow .st:last-child::after{content:""}
+.flow.nonum .st::before{display:none}
+.vflow{display:grid;gap:6px}
+.vflow .st{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.vflow .arr{text-align:center;color:var(--sky);font-weight:700;line-height:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--bg)}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--sky);border-bottom:2px solid var(--sky)}
+.nw{white-space:nowrap}
+.note{border-left:4px solid var(--pink);background:var(--pinkb);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14.5px;margin-top:12px}
+.note b:first-child{color:var(--pink)}
+.agr{border-left:4px solid var(--mute);background:var(--bg);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;margin-top:10px;color:var(--mute)}
+.agr b:first-child{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;background:var(--skyb);color:var(--sky);font-weight:600;margin:1px 2px}
+.tag.p{background:var(--pinkb);color:var(--pink)}
+.tag.g{background:var(--okb);color:var(--ok)}
+.stack2{display:grid;gap:10px}
+code{font-size:14px;background:var(--skyb);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--mute);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cols.c2{grid-template-columns:minmax(0,1fr)}.flow .st{flex-basis:100%;margin-right:0;margin-bottom:18px}.flow .st::after{content:"↓";right:auto;left:50%;top:auto;bottom:-17px;transform:none}.flow .st:last-child::after{content:""}}
+</style>
+
+<header class="pad"><div class="wrap">
+<p style="margin:0 0 10px"><a href="../" style="color:#8fd3ff;text-decoration:none">← Volver al hub</a></p>
+<h1>Esquemas ASO II</h1>
+<p>La teoría de los 8 módulos ordenada en esquemas: qué es cada cosa, en qué categoría cae y con qué se confunde. Los recuadros rosas son trampas de examen. Los grises son agregados que no están en el PDF.</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+
+<main class="pad"><div class="wrap" id="mods">
+
+<!-- ================= M1 ================= -->
+<section data-m="1" data-t="Instalación WS" data-q="Qué hace un servidor, con qué piezas lo hace y cómo se instala y administra.">
+
+<div class="sch w"><h3>Rol, función, feature, servicio y herramienta</h3>
+<p class="why">Las cinco palabras nombran capas distintas del mismo servidor. Para ubicar algo, preguntate qué hace y para quién.</p>
+<div class="cols">
+<div class="col"><h5>Función</h5>Lo que el servidor <b>hace</b> para la red.<br><br><span class="tag">Ejemplos de la diapositiva</span> Servidor de Archivos · Controlador de Dominio (servicio de directorio) · Servidor de Certificados</div>
+<div class="col"><h5>Rol</h5><b>Conjunto de componentes de servicios</b> que ofrece una funcionalidad determinada.<br>• Server Manager agrupa los servidores con roles similares.<br>• Al instalarlo, el servidor también configura opciones y <b>servicios dependientes</b>.</div>
+<div class="col g"><h5>Feature (prestación)</h5><b>Componente</b> que forma parte del servidor.<br>• <b>Generalmente no</b> provee servicio directo a los clientes.<br>• Un rol puede tener features como dependencias.<br>• <i>Features on Demand</i>: se instalan desde un origen (archivos o imagen) según la necesidad.</div>
+<div class="col"><h5>Servicio</h5><b>Programa que corre en background</b> y ofrece sus servicios al servidor y a los clientes.<br>• Tipo de arranque: Automático · Manual · Deshabilitado.<br>• Acción a realizar cuando se cae.<br>• Puede correr con una <b>Cuenta de Servicio Administrada</b>: la clave la cambia el SO solo.</div>
+<div class="col p"><h5>Herramienta</h5>Lo que usás <b>para administrar</b>. Se instalan al agregar roles.<br>• Server Manager (la principal).<br>• Herramientas administrativas: ADAC, ADUC, Consola DNS, Visor de Sucesos, GPMC, IIS Manager, Performance Monitor, Resource Monitor, Task Scheduler.</div>
+</div>
+<h4>Cómo se encadenan</h4>
+<div class="flow nonum">
+<div class="st"><b>Función</b><br>"quiero un controlador de dominio"</div>
+<div class="st"><b>Rol</b> que la ofrece<br>AD DS</div>
+<div class="st"><b>Features y servicios</b> dependientes que se instalan con él</div>
+<div class="st"><b>Herramientas</b> para administrarlo<br>ADUC, ADAC…</div>
+</div>
+<div class="note"><b>Trampa:</b> algunas cosas son <i>features</i> aunque suenen a herramienta. En la lista de features de la diapositiva están Windows PowerShell, Group Policy Management y <b>Remote Server Administration Tools</b>. RSAT es la feature que instala todas las herramientas administrativas para usarlas en forma remota, por ejemplo desde Windows 8. Las otras features de la lista: .NET Framework 4.5, BITS, BitLocker, Cliente NFS, NLB, Telnet Client/Server, Windows Server Migration Tools. Windows Server Backup y Failover Clustering son los ejemplos de la definición.</div>
+</div>
+
+<div class="sch"><h3>Qué recursos brinda un servidor</h3>
+<p class="why">Cinco categorías de servicios. Ojo con dónde cae cada ejemplo.</p>
+<div class="scroll"><table><tr><th>Categoría</th><th>Qué incluye</th></tr>
+<tr><td>Directorio</td><td>Servicios de Directorio</td></tr>
+<tr><td>Infraestructura</td><td>DNS, DHCP, Internet</td></tr>
+<tr><td>Aplicaciones hospedadas</td><td>Correo, Base de Datos, Inventario de HW y SW, Antivirus, Actualización de SO</td></tr>
+<tr><td>Archivos e impresoras</td><td>Archivos e impresoras compartidos</td></tr>
+<tr><td>Acceso de red</td><td>Autenticación y Autorización</td></tr></table></div>
+</div>
+
+<div class="sch"><h3>Dónde reside el servidor: on-premises o nube</h3>
+<p class="why">Los tres tipos de servicio en la nube y la diferencia entre nube pública y privada.</p>
+<div class="cols c2">
+<div class="col"><h5>Tipos de servicio</h5><span class="tag">IaaS</span><span class="tag">PaaS</span><span class="tag">SaaS</span></div>
+<div class="col"><h5>Pública</h5>Múltiples empresas u organizaciones arrendatarias.</div>
+</div>
+<div class="col" style="margin-top:10px"><h5>Privada: un único cliente</h5>Generalmente configurada por instalación · altamente automatizada · usa Windows Server como SO de infraestructura · requiere muy poca configuración una vez instalada.</div>
+</div>
+
+<div class="sch"><h3>Servicio de directorio</h3>
+<p class="why">Almacena y organiza la información de usuarios y recursos y permite gestionar el acceso. Mayoría basada en X.500 y LDAP, sobre TCP/IP.</p>
+<h4>Implementaciones</h4>
+<span class="tag">NIS (Sun, UNIX)</span><span class="tag">eDirectory (Novell)</span><span class="tag">Red Hat</span><span class="tag">Active Directory</span><span class="tag">Open Directory (Mac OS X)</span><span class="tag">Open DS (Sun)</span>
+<h4>El de Microsoft (WS2012)</h4>
+<ul><li>Control centralizado de los recursos de la red</li><li>Administración centralizada <b>o descentralizada</b>, según la empresa</li><li>Almacena en forma segura los objetos en una estructura lógica</li><li>Optimiza el tráfico de la red</li></ul>
+</div>
+
+<div class="sch"><h3>Ediciones por versión</h3>
+<p class="why">Cuántas y cuáles. Standard y Datacenter están en todas.</p>
+<div class="scroll"><table><tr><th class="nw">Versión</th><th>Ediciones</th></tr>
+<tr><td>2012</td><td>Standard · Datacenter · Foundation · Essentials · Hyper-V 2012 · Storage Server Workgroup · Storage Server Standard · Multipoint Standard · Multipoint Premium</td></tr>
+<tr><td>2016</td><td>Embedded · Education · Standard · Datacenter · Enterprise</td></tr>
+<tr><td>2019</td><td>Standard · Datacenter</td></tr>
+<tr><td>2022</td><td>Standard · Datacenter · Datacenter Azure Editions</td></tr></table></div>
+</div>
+
+<div class="sch"><h3>Server Core: qué herramienta corre dónde</h3>
+<p class="why">Instalación sin interfaz gráfica. Es la opción por defecto en 2012, más segura y pide menos hardware. Se puede convertir a la opción con GUI.</p>
+<div class="cols c2">
+<div class="col g"><h5>Localmente en el Core</h5><code>sconfig.cmd</code> · Windows PowerShell · línea de comandos (cmd)</div>
+<div class="col p"><h5>No corren en el Core (son gráficas)</h5>Server Manager · ADUC · Windows PowerShell ISE</div>
+</div>
+<h4>Qué se hace con sconfig.cmd</h4>
+<span class="tag">dominio</span><span class="tag">nombre del servidor</span><span class="tag">admins locales</span><span class="tag">WindowsRM</span><span class="tag">actualizaciones automáticas</span><span class="tag">escritorio remoto</span><span class="tag">placa de red</span><span class="tag">día y hora</span><span class="tag">restart</span><span class="tag">shutdown</span>
+<div class="note"><b>Parcial 1:</b> en la pregunta del Core sólo valía sconfig. Si una opción mezcla una herramienta válida con una gráfica para trabajar <i>localmente</i> en el Core, es falsa entera. A distancia sí se lo administra, habilitando la administración remota.</div>
+</div>
+
+<div class="sch"><h3>Administración remota</h3>
+<p class="why">Es el método más usado, en lugar de iniciar sesión en el servidor.</p>
+<div class="cols c2">
+<div class="col"><h5>WindowsRM</h5>Permite usar consolas, utilitarios de línea de comandos o PowerShell para tareas remotas.</div>
+<div class="col"><h5>Escritorio Remoto</h5>Administrás como si estuvieras logeado localmente.</div>
+</div>
+<div class="col" style="margin-top:10px"><h5>RSAT</h5>Feature con todas las herramientas administrativas para administrar el servidor desde otro equipo.</div>
+</div>
+
+<div class="sch w"><h3>Medios de instalación</h3>
+<p class="why">Cada medio tiene su ventaja y su costo. Las preguntas cruzan ventajas entre filas.</p>
+<div class="scroll"><table><tr><th>Medio</th><th>Ventajas</th><th>Desventajas</th></tr>
+<tr><td>Medio óptico (DVD)</td><td>Método tradicional</td><td>Requiere drive de DVD · más lento que USB · no se actualiza la imagen sin cambiar el medio · una instalación por vez</td></tr>
+<tr><td>USB</td><td>Todos los servidores bootean de USB · se actualiza la imagen con los drivers · admite archivo de respuestas</td><td>Hay que preparar el USB desde una ISO</td></tr>
+<tr><td>Imagen montada</td><td>Con virtualización se monta la imagen e instala la VM</td><td>Ninguna</td></tr>
+<tr><td>Recurso compartido de red</td><td>Bootear de DVD o USB y conectarse al recurso con los instaladores</td><td>Mucho más lento que Windows DS · si tenés DVD o USB, mejor usar eso</td></tr>
+<tr><td>Windows Deployment Services</td><td>Imagen .wim o VHD · puede usar Windows AIK · los clientes bootean de la placa de red (PXE) · múltiples instalaciones por multicast</td><td>(no indica)</td></tr>
+<tr><td>Otros</td><td colspan="2">System Center Configuration Manager · Plantillas de Máquinas Virtuales</td></tr></table></div>
+</div>
+
+<div class="sch"><h3>Del hardware al servidor en el dominio</h3>
+<p class="why">El recorrido completo de la instalación.</p>
+<div class="vflow">
+<div class="st"><b>Requisitos:</b> x64 · 1.4 GHz · 512 MB RAM · 32 GB disco (más disco si tiene más de 16 GB de RAM)</div><div class="arr">↓</div>
+<div class="st"><b>Tipo de instalación:</b> Upgrade (conserva archivos, configuración y programas) o Custom (copia limpia). Booteando desde el medio, Upgrade queda deshabilitado.</div><div class="arr">↓</div>
+<div class="st"><b>Post-instalación:</b> IP · nombre · unir al dominio · zona horaria · actualizaciones automáticas · escritorio remoto · firewall</div>
+</div>
+</div>
+
+<div class="sch"><h3>Unión al dominio offline (djoin)</h3>
+<p class="why">Unir un servidor al dominio sin que tenga conexión con el DC en ese momento.</p>
+<div class="flow">
+<div class="st">Usuario con privilegios de administrador o para unir equipos</div>
+<div class="st"><code>djoin</code> en el <b>DC</b>: genera el archivo y reserva el nombre</div>
+<div class="st">Transferir el archivo al servidor</div>
+<div class="st"><code>djoin</code> en el <b>servidor</b> y reiniciar</div>
+</div>
+</div>
+
+<div class="sch w"><h3>Windows PowerShell: verbo-sustantivo</h3>
+<p class="why">Lenguaje de scripting e interfaz de línea de comandos que ejecuta cmdlets. Está pensado para automatizar la administración del SO. PowerShell ISE es el entorno de scripting <b>con interfaz gráfica</b>.</p>
+<div class="cols">
+<div class="col"><h5>Servicios</h5>Get · New · Restart · Resume · Set · Start · Stop · Suspend <code>-Service</code></div>
+<div class="col"><h5>Log de eventos</h5>Get · Clear · Limit (edad y tamaño) · New · Remove (sólo personalizados) · Show · Write <code>-EventLog</code></div>
+<div class="col"><h5>Procesos</h5><code>Get-Process</code> · <code>Start-Process</code></div>
+<div class="col"><h5>Módulo ServerManager</h5><code>Get-WindowsFeature</code> lista roles y features · <code>Install-WindowsFeature</code> · <code>Add-WindowsFeature</code> (alias, versiones previas) · <code>Remove-WindowsFeature</code></div>
+</div>
+</div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section data-m="2" data-t="AD DS" data-q="Cómo se organiza Active Directory: lógica, física, quién guarda qué y cómo se instala un DC.">
+
+<div class="sch w"><h3>Estructura lógica: qué contiene a qué</h3>
+<p class="why">Organiza los objetos para administrarlos, sin importar dónde están los servidores. Cada nivel es "límite" de algo distinto, y de ahí salen las preguntas.</p>
+<div class="nest">
+<div class="box"><div class="t">Bosque</div><div class="d">Colección de uno o más árboles. <span class="tag p">límite de seguridad</span><span class="tag">límite de replicación de configuración y schema</span><span class="tag">límite de replicación del Catálogo Global</span> Todos sus dominios confían entre sí: único logon. El <b>Schema</b> es uno para todo el bosque.</div>
+ <div class="box"><div class="t">Árbol de dominio</div><div class="d">Colección de uno o más dominios. <span class="tag p">no es límite de nada</span></div>
+  <div class="box"><div class="t">Dominio</div><div class="d">Contexto donde se crean cuentas de computadoras, usuarios y grupos. <span class="tag">límite de replicación</span> Centro administrativo. Cualquier DC autentica cualquier logeo de su dominio. Requiere uno o más DC.</div>
+   <div class="box"><div class="t">Unidad Organizacional (OU)</div><div class="d">Contenedor para agrupar objetos dentro del dominio. Se crea para <b>delegar permisos administrativos</b> y <b>aplicar políticas de grupo</b>.</div>
+    <div class="box"><div class="t">Objetos</div><div class="d">Usuarios, computadoras, grupos, impresoras…</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+<div class="note"><b>Trampa clásica:</b> cambian una sola palabra. "El límite de replicación de las OU es el <b>dominio</b>" es verdadera; con "bosque" o "árbol" es falsa.</div>
+</div>
+
+<div class="sch"><h3>Schema</h3>
+<p class="why">Estructura de datos que define los tipos de objetos y sus atributos.</p>
+<ul><li>Qué objetos se usan para almacenar datos en AD</li><li>Reglas: qué objetos se pueden crear y qué atributos son obligatorios u opcionales</li><li>Su estructura y contenido</li><li>Se extiende solo al instalar una aplicación (p. ej. Exchange)</li></ul>
+</div>
+
+<div class="sch"><h3>Lógica vs física</h3>
+<p class="why">La física responde dónde están los servidores y por dónde viaja la replicación.</p>
+<div class="cols c2">
+<div class="col"><h5>Lógica</h5>Bosque · Árbol · Dominio · OU · Objetos · Schema · Partición</div>
+<div class="col g"><h5>Física</h5>Almacén de datos (ntds.dit) · Controladores de Dominio · Catálogo Global · RODC · Sitios unidos por enlaces WAN</div>
+</div>
+<div class="agr"><b>Agregado:</b> un sitio es un grupo de subredes bien conectadas; sirve para controlar la replicación por WAN y para que el cliente inicie sesión contra un DC cercano.</div>
+</div>
+
+<div class="sch"><h3>Controlador de dominio vs Catálogo Global</h3>
+<p class="why">Los dos guardan datos de AD, pero de alcance distinto.</p>
+<div class="cols c2">
+<div class="col"><h5>Controlador de Dominio</h5>Hospeda la base de AD (<b>ntds.dit</b>) y el <b>SYSVOL</b>. Autentica con KDC y Kerberos. Al menos <b>2 por dominio</b>. Opción de seguridad: RODC.</div>
+<div class="col g"><h5>Catálogo Global</h5>Base distribuida con objetos de <b>todos los dominios del bosque</b>, sólo con los atributos más usados en búsquedas. Lo usa Exchange para buscar destinatarios, o un DC para ubicar a un usuario.</div>
+</div>
+<div class="note"><b>Parcial 1:</b> "buscar usuarios de cualquier dominio sin consultar a cada uno" = Catálogo Global, y era la única correcta. "El dominio raíz tiene la base completa replicada en todos los DC" es falsa: el límite de replicación es el dominio.</div>
+</div>
+
+<div class="sch"><h3>Maestros de operaciones (FSMO)</h3>
+<p class="why">Operaciones que no pueden hacer dos DC a la vez. Son 2 roles por bosque y 3 por dominio.</p>
+<div class="cols c2">
+<div class="col"><h5>Por bosque (1 de cada uno)</h5>Schema master · Domain naming master</div>
+<div class="col g"><h5>Por dominio (1 de cada uno en cada dominio)</h5>PDC emulator · RID master · Infrastructure master</div>
+</div>
+<div class="scroll"><table style="margin-top:10px"><tr><th>Escenario</th><th class="nw">Total</th></tr>
+<tr><td>1 bosque, 1 dominio</td><td>5</td></tr><tr><td>1 árbol con 2 dominios</td><td>2 + 3×2 = 8</td></tr><tr><td>2 árboles con 2 dominios cada uno</td><td>2 + 3×4 = 14</td></tr></table></div>
+<div class="note"><b>Trampa:</b> "un Domain Naming Master por árbol" es falsa. No hay roles por árbol.</div>
+</div>
+
+<div class="sch"><h3>Inicio de sesión con Kerberos</h3>
+<p class="why">El usuario se autentica una vez y después accede a la estación y al servidor.</p>
+<div class="vflow">
+<div class="st">1. La cuenta se autentica en el <b>DC1</b></div>
+<div class="st">2. DC1 le envía un <b>TGT</b> al cliente</div>
+<div class="st">3–4. El cliente usa el TGT para acceder a <b>WKS1</b> y el DC1 le da acceso</div>
+<div class="st">5–6. El cliente usa el TGT para <b>SVR1</b> y el DC1 envía los accesos permitidos a SVR1</div>
+</div>
+</div>
+
+<div class="sch"><h3>Confianzas (lo que dijo el profe)</h3>
+<p class="why">Por qué una cuenta de un dominio puede recibir permisos en otro.</p>
+<ul><li>Padre e hijos: confianza <b>bidireccional</b></li><li>Raíz del bosque con el primer dominio de cada árbol: bidireccional, <b>automática</b> al instalar</li><li>Son <b>transitivas</b>: si A confía en B y B en C, A confía en C</li><li>La confianza no es el permiso: hay que darlo igual</li><li>Por defecto sólo el administrador del dominio raíz agrega dominios hijos o árboles</li></ul>
+</div>
+
+<div class="sch"><h3>Directorio vs base de datos de propósito general</h3>
+<p class="why">Seis diferencias. El directorio está optimizado para leer.</p>
+<div class="scroll"><table><tr><th>Aspecto</th><th>Directorio</th></tr>
+<tr><td>Lecturas/escrituras</td><td>Muchas más lecturas; se optimizan búsquedas aunque se penalicen actualizaciones</td></tr>
+<tr><td>Extensibilidad</td><td>El schema se puede modificar</td></tr>
+<tr><td>Distribución</td><td>Fragmentación <b>horizontal</b> (datos de una unidad en su servidor); la BD general, vertical</td></tr>
+<tr><td>Replicación</td><td>Acepta inconsistencia temporal; más réplicas, más fiabilidad</td></tr>
+<tr><td>Rendimiento</td><td>Miles de consultas/s (BD: cientos de transacciones/s)</td></tr>
+<tr><td>Estándares</td><td>Cumplimiento estricto: separa cliente de servidor, no ata a un fabricante</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0">Ventajas del de Microsoft: dinámico · flexible (contenido y organización) · seguro · configurable. Se integra como servidor de autenticación (contraseña única), repositorio compartido y protocolo estándar.</p>
+</div>
+
+<div class="sch w"><h3>Tres caminos para instalar un controlador de dominio</h3>
+<p class="why">Mismo resultado, distinto punto de partida.</p>
+<div class="cols">
+<div class="col"><h5>Con interfaz gráfica</h5>Server Manager agrega el rol (local, remoto o grupo) → link <i>Promote this server to Domain Controller</i> → asistente: nombre NetBIOS, DNS, ¿Catálogo Global?, clave del modo restauración.</div>
+<div class="col"><h5>En Server Core</h5>Binarios: Server Manager de otra instalación o <code>Install-WindowsFeature –name AD-Domain-Services</code>. Después: asistente del Server Manager, <code>Install-ADDSDomainController</code> o archivo de respuestas con <code>dcpromo /unattend</code>.</div>
+<div class="col g"><h5>Diferida (IFM)</h5>Cuando la red no asegura una replicación limpia (WAN). En el DC completo se saca una "foto": <code>Ntdsutil</code> → <code>Activate instance ntds</code> → <code>Ifm</code> → <code>Create sysvol full c:\ifm</code>. En el nuevo: instalar el rol y elegir <b>Install from Media</b> con esa ruta.</div>
+</div>
+<h4>Actualizar a Windows Server 2012 (desde 2003 o 2008)</h4>
+<div class="cols c2">
+<div class="col">Actualizar sobre un 2008/2008 R2 existente: aplicativos y dll quedan. Válido para dominios con 2008.</div>
+<div class="col">Introducir un 2012 nuevo y promoverlo a DC. Válido para 2003 y 2008. Después dar de baja los viejos y <b>transferir los FSMO</b>.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section data-m="3" data-t="Objetos AD" data-q="Qué objetos viven en AD (usuarios, grupos, computadoras), con qué se administran y cómo se delega.">
+
+<div class="sch w"><h3>Herramientas para administrar objetos</h3>
+<p class="why">Dos familias: gráficas y de línea de comandos.</p>
+<div class="cols c2">
+<div class="col"><h5>Gráficas</h5><b>Snap-ins:</b> Users and Computers · Sites and Services · Domains and Trusts · Schema (con RSAT también en clientes Vista, 8 y 10).<br><b>Active Directory Administrative Center:</b> crea usuarios, grupos, computadoras y OU · se conecta a varios dominios con una sola instancia · hace búsquedas complejas.</div>
+<div class="col g"><h5>Línea de comandos</h5><b>Módulo AD de PowerShell:</b> presente al instalar el rol de DC o RSAT.<br><b>Comandos ds:</b> <code>dsadd</code> crea · <code>dsget</code> muestra · <code>dsquery</code> consulta · <code>dsmod</code> modifica · <code>dsrm</code> elimina · <code>dsmove</code> mueve.<br><b>Importar/exportar:</b> <code>csvde</code> (.csv, import sólo crea) · <code>ldifde</code> (.ldif, crea, modifica o borra).</div>
+</div>
+<p style="font-size:14.5px;margin:10px 0 0">Por qué la línea de comandos: operaciones a granel · interfaces personalizadas que ejecutan un comando · administrar AD en un Server Core. Una operación combinada = definir un query y modificar lo alcanzado (gráfica, scripts o comandos).</p>
+</div>
+
+<div class="sch"><h3>Cuenta de usuario</h3>
+<p class="why">Objeto que identifica a una persona o a un proceso.</p>
+<h4>Permite o deniega</h4>
+<ul><li>Logeo sobre una computadora o servidor</li><li>Acceso a servicios o procesos</li><li>Acceso a objetos de AD, archivos, impresoras, <b>carpetas compartidas</b></li></ul>
+<h4>Atributos</h4>
+<span class="tag">Log on hour</span><span class="tag">Log on to</span><span class="tag">Account Expires</span><span class="tag">Must change password at next log on</span><span class="tag">Smart Card required</span><span class="tag">Organization</span><span class="tag">Member of</span>
+<h4>Perfiles</h4>
+<div class="scroll"><table><tr><td><b>Profile path</b></td><td>Escritorio guardado en el servidor, disponible desde cualquier estación</td></tr><tr><td><b>Logon script</b></td><td>Scripts que corren al iniciar sesión</td></tr><tr><td><b>Home Folder</b></td><td>Carpeta en el servidor para documentos</td></tr></table></div>
+<div class="note"><b>Parcial 1:</b> fue la única pregunta con 3 correctas. Valían: permisos en una carpeta y logeo en escritorio remoto; desde qué equipo y en qué horario; contraseña que no expira y que un administrador puede deshabilitar.</div>
+</div>
+
+<div class="sch"><h3>Grupos: tipo × ámbito</h3>
+<p class="why">El tipo dice para qué sirve; el ámbito, quién puede entrar y dónde recibe permisos.</p>
+<div class="cols c2">
+<div class="col"><h5>Seguridad</h5>Otorgan permisos. También sirven para mail.</div>
+<div class="col p"><h5>Distribución</h5>Sólo mail. <b>No</b> se les asignan permisos.</div>
+</div>
+<div class="scroll" style="margin-top:10px"><table><tr><th>Ámbito</th><th>Miembros</th><th>Recibe permisos</th></tr>
+<tr><td>Global</td><td>U, C, GG <b>sólo del mismo dominio</b></td><td>En el dominio o en un dominio de confianza</td></tr>
+<tr><td>Local de dominio</td><td>U, C, GG, UG de todo el bosque y externos; DLG sólo del mismo dominio</td><td><b>Sólo en su dominio</b></td></tr>
+<tr><td>Universal</td><td>U, C, GG, UG de todo el bosque; externos no</td><td>En todo el bosque</td></tr>
+<tr><td>Local (equipo)</td><td>Lo anterior y usuarios locales</td><td>Sólo en el equipo</td></tr></table></div>
+<p style="font-size:14px;color:var(--mute);margin:6px 0 0">U usuario · C computadora · GG global · DLG local de dominio · UG universal</p>
+</div>
+
+<div class="sch"><h3>Estrategia IGDLP</h3>
+<p class="why">El permiso se asigna una vez; las altas y bajas se manejan con membresías.</p>
+<div class="flow">
+<div class="st"><b>I</b>dentidades<br>usuarios</div>
+<div class="st"><b>G</b>lobal<br>por función: Ventas</div>
+<div class="st"><b>DL</b> local de dominio<br>por permiso: Ventas Lectura</div>
+<div class="st"><b>P</b>ermiso<br>Leer sobre la carpeta</div>
+</div>
+<p style="font-size:14.5px;margin:4px 0 0">Para sumar auditores de otro dominio: su grupo Global entra en Ventas Lectura. La ACL no se toca.</p>
+</div>
+
+<div class="sch"><h3>Grupos incorporados vs identidades especiales</h3>
+<p class="why">Los dos vienen con el sistema, pero se llenan distinto.</p>
+<div class="cols c2">
+<div class="col"><h5>Incorporados</h5>Se crean al instalar el SO; vos elegís los miembros. Sirven para delegar.<br><b>Forest root (Users):</b> Enterprise Admins · Schema Admins<br><b>Built-in de cada dominio:</b> Administrators · Domain Admins · Server/Account/Backup/Print Operators</div>
+<div class="col g"><h5>Identidades especiales</h5>Los miembros los controla <b>el SO</b>, según el tipo de autenticación o conexión, sin basarse en cuentas.<br>Anonymous logon · Authenticated users · Everyone · Network · Creator Owner</div>
+</div>
+</div>
+
+<div class="sch"><h3>Cuentas de computadora</h3>
+<p class="why">Por defecto van a un <b>contenedor que no es una OU</b>. Conviene crear OU (servidores por rol, PCs por región). <code>redircmp.exe</code> redirige el contenedor por defecto a una OU.</p>
+<h4>Para unir una PC al dominio</h4>
+<ul><li>Conviene que el objeto exista antes en AD (asegura la OU y las GPO correctas; no es obligatorio)</li><li>Permisos sobre el objeto computadora</li><li>Ser administrador local de la PC</li><li>No haber llegado al máximo de equipos que puede unir</li><li>Por defecto pueden Enterprise Admins, Domain Admins, Administrators y Account Operators; se puede delegar "Crear objeto computadora"</li></ul>
+<h4>Canal seguro</h4>
+<p style="font-size:14.5px;margin:0">Cuenta (sAMAccountName) y password generan el canal con el DC. Se rompe al reinstalar (nuevo SID y password), restaurar un backup viejo o desincronizar la password. Se arregla reseteando la password: ADUC, <code>dsmod.exe</code>, <code>netdom.exe</code>, <code>nltest.exe</code> o PowerShell.</p>
+</div>
+
+<div class="sch"><h3>Delegar administración</h3>
+<p class="why">Darle a alguien tareas sobre una OU sin hacerlo administrador.</p>
+<div class="vflow">
+<div class="st"><b>ACE</b>: cada permiso de un objeto</div><div class="arr">↓ se listan en</div>
+<div class="st"><b>DACL</b>: el conjunto de permisos del objeto. Sobre una OU, otorga o deniega tareas (resetear passwords, crear o borrar objetos)</div>
+</div>
+<ul style="margin-top:8px"><li>Se heredan de padres a hijos</li><li>Se dan a usuarios o grupos</li><li>Son acumulativos, salvo un <b>denegar explícito</b>, que siempre gana</li></ul>
+</div>
+
+<div class="sch"><h3>Perfiles redirigidos con GPO</h3>
+<p class="why">Redirigir las carpetas de todos los usuarios de una OU.</p>
+<p style="font-size:14.5px;margin:0">Desde <code>User configuration\Policies\Windows Settings</code>: App Data, Desktop, Start Menu, Document, Pictures, Music, Videos, Favorites, Contacts, Download, Link, Search, Saved Games.</p>
+</div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section data-m="4" data-t="IP, DHCP, DNS" data-q="Cómo un equipo obtiene su dirección (DHCP), cómo encuentra a otro por nombre (DNS) y qué cambia con IPv6.">
+
+<div class="sch"><h3>TCP/IP en cuatro capas</h3>
+<p class="why">Cada capa resuelve un problema. OSI tiene 7.</p>
+<div class="scroll"><table><tr><th>Capa TCP/IP</th><th>OSI</th><th>Protocolos</th></tr>
+<tr><td>Application</td><td>Aplicación, Presentación, Sesión</td><td>HTTP, FTP, SMTP, DNS, POP3, SNMP</td></tr>
+<tr><td>Transport</td><td>Transporte</td><td>TCP, UDP</td></tr>
+<tr><td>Internet</td><td>Red</td><td>IPv4 (+ARP, IGMP, ICMP), IPv6</td></tr>
+<tr><td>Network Interface</td><td>Enlace, Física</td><td>Ethernet, Wi-Fi, Mobile broadband</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Socket</b> = dirección IP + protocolo de transporte + número de puerto.</p>
+</div>
+
+<div class="sch"><h3>Puertos bien conocidos</h3>
+<p class="why">Los pares que se cruzan: POP3/IMAP y sus versiones SSL.</p>
+<div class="scroll"><table><tr><th>Puerto</th><th>Servicio</th><th>Puerto</th><th>Servicio</th></tr>
+<tr><td>21</td><td>FTP</td><td>110</td><td>POP3</td></tr><tr><td>22</td><td>ssh</td><td>143</td><td>IMAP</td></tr>
+<tr><td>25</td><td>SMTP</td><td>443</td><td>https</td></tr><tr><td>53</td><td>DNS</td><td>993</td><td>IMAP ssl</td></tr>
+<tr><td>80</td><td>http</td><td>995</td><td>POP ssl</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Privadas</b> (no ruteables, asignadas localmente): 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16. <b>Públicas</b>: únicas, ruteables, las asigna IANA/RIR.</p>
+</div>
+
+<div class="sch w"><h3>DHCP: cómo un cliente obtiene su dirección</h3>
+<p class="why">La dirección no se regala: se alquila (concesión) y se renueva.</p>
+<div class="flow">
+<div class="st"><b>DHCPDISCOVER</b><br>el cliente busca, por broadcast; llega a todos los servidores</div>
+<div class="st"><b>DHCPOFFER</b><br>cada servidor ofrece una configuración</div>
+<div class="st"><b>DHCPREQUEST</b><br>el cliente elige; llega también al no elegido</div>
+<div class="st"><b>DHCPACK</b><br>el elegido consigna la configuración</div>
+<div class="st"><b>DHCPRELEASE</b><br>terminación: el cliente la libera</div>
+</div>
+<div class="cols" style="margin-top:6px">
+<div class="col"><h5>Agente de reenvío</h5>El broadcast no pasa de la subred. Cliente → agente: <b>broadcast</b>. Agente ↔ servidor: <b>unicast</b>, atravesando routers. Así un servidor atiende varias subredes.</div>
+<div class="col"><h5>Autorización</h5>Registrar el servicio DHCP en AD. En un dominio, un servidor desautorizado no responde.</div>
+<div class="col"><h5>Base de datos</h5>Ámbitos · reservas · direcciones alquiladas. En <code>%System Root%\system32\dhcp</code>: dhcp.mdb, dhcp.tmp, j50.log, j50*.log, res*.log, j50.chk.</div>
+</div>
+</div>
+
+<div class="sch"><h3>Ámbito, reserva y opciones</h3>
+<p class="why">Qué presta el servidor, a quién siempre lo mismo y qué datos agrega.</p>
+<div class="box"><div class="t">Ámbito (scope)</div><div class="d">Rango de direcciones disponibles para asignar, uno por red. Propiedades: nombre · Network ID · máscara · rango · <b>exclusiones</b> (las estáticas) · duración de la concesión · router.</div></div>
+<div class="box" style="margin-top:8px"><div class="t">Reserva</div><div class="d">Asocia una MAC con una IP: el equipo pide por DHCP y siempre recibe la misma.</div></div>
+<div class="box" style="margin-top:8px"><div class="t">Opciones</div><div class="d">Parámetros que se entregan con la IP: router, DNS, WINS, nombre de dominio. Niveles: <span class="tag">Server</span><span class="tag">Ámbito</span><span class="tag">Clase</span><span class="tag">Reservadas al cliente</span></div></div>
+<div class="agr"><b>Agregado:</b> si la misma opción está en varios niveles, gana la más específica.</div>
+</div>
+
+<div class="sch"><h3>Asegurar DHCP: dos puntas</h3>
+<p class="why">DHCP no autentica: hay que cerrar los clientes intrusos y los servidores intrusos.</p>
+<div class="cols c2">
+<div class="col"><h5>Contra clientes no autorizados</h5>Cerrar acceso a la red cableada e inalámbrica · auditoría en cada servidor y revisarla · switches 802.X / access points · NAP</div>
+<div class="col p"><h5>Contra servidores no autorizados</h5>Desautorizar o deshabilitar el servidor en AD · desconectar dispositivos que repartan IP · deshabilitar DHCP donde los ámbitos están mal</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0">Delegación: <b>DHCP Administrators</b> ve y modifica todo; <b>DHCP Users</b> sólo lectura de la consola.</p>
+</div>
+
+<div class="sch w"><h3>DNS: para qué, qué guarda y dónde</h3>
+<p class="why">Usos: nombre → IP · ubicar DC y catálogos globales · IP → nombre · ubicar servidores de mail.</p>
+<div class="cols">
+<div class="col"><h5>Nombres de computadora</h5><b>Host:</b> hasta 255 caracteres, parte de un FQDN.<br><b>NetBIOS:</b> 15 caracteres + el 16° identifica el servicio; espacio de nombres chato.</div>
+<div class="col"><h5>Zona</h5>Porción del espacio de nombres con sus registros.<br><b>Forward lookup:</b> A, MX, SRV, NS, SOA, CNAME (y AAAA para IPv6).<br><b>Reverse lookup:</b> PTR.</div>
+<div class="col g"><h5>Tipos de zona</h5><b>Primaria:</b> lectura/escritura · <b>Secundaria:</b> sólo lectura · <b>Stub:</b> sólo registros para ubicar servidores de nombres · <b>Integrada en AD:</b> los datos van en AD DS, no en archivos.</div>
+<div class="col"><h5>Integrada en AD</h5>Escritura multimaster · replica con la replicación de AD (incremental) · actualizaciones dinámicas seguras · delegación de zonas y registros.</div>
+</div>
+<div class="note"><b>Parcial 1:</b> "qué registro resuelve un nombre a una IP" tenía 2 correctas: <b>A</b> (IPv4) y <b>AAAA</b> (IPv6). PTR es al revés.</div>
+</div>
+
+<div class="sch"><h3>Cómo resuelve un nombre el cliente</h3>
+<p class="why">Orden fijo. Por eso hay que limpiar la caché antes de diagnosticar.</p>
+<div class="vflow">
+<div class="st">1 Local Host Name · 2 DNS Resolver Cache / archivo Hosts · 3 Servidor DNS · 4 LLMNR</div><div class="arr">↓ si no, mundo NetBIOS</div>
+<div class="st">5 NetBIOS Name Cache · 6 Servidor WINS · 7 Broadcast · 8 Archivo Lmhosts</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>LLMNR:</b> resolución local que no usa DNS ni WINS. Diseñado para IPv6; en IPv4 necesita IPv6 habilitado en la placa y Network Discovery. Se controla con GPO.<br><b>Herramientas:</b> Nslookup, Dnscmd, Dnslint, Ipconfig, Dns Server Monitoring.</p>
+</div>
+
+<div class="sch"><h3>Cómo resuelve el servidor un nombre de Internet</h3>
+<p class="why">Root hints, forwarder y caché.</p>
+<div class="flow">
+<div class="st">Cliente → servidor local: consulta <b>recursiva</b></div>
+<div class="st">Servidor local → <b>forwarder</b>: recursiva</div>
+<div class="st">Forwarder → raíz, .com, dominio: <b>iterativas</b></div>
+<div class="st">Respuesta autoritativa vuelve y se guarda en <b>caché</b> por su TTL</div>
+</div>
+<ul style="font-size:14.5px"><li><b>Root hints:</b> IP de los servidores raíz</li><li><b>Forwarder:</b> servidor designado para nombres externos</li><li><b>Autoritativo:</b> devuelve la IP o un "No" autoritativo. <b>No autoritativo:</b> revisa caché, usa forwarders, usa root hints</li></ul>
+<p style="font-size:14.5px;margin:4px 0 0"><b>Actualización dinámica:</b> el cliente pide el SOA, ubica el primario, intenta sin seguridad y, si la zona sólo acepta seguras, reintenta segura.</p>
+</div>
+
+<div class="sch w"><h3>IPv6: los tres unicast y las especiales</h3>
+<p class="why">128 bits en 8 grupos de 16 hex. Ceros a la izquierda se suprimen; <code>::</code> una sola vez por dirección.</p>
+<div class="cols">
+<div class="col"><h5>Unicast Global</h5>≈ IP pública. Ruteable. Empieza con 2 o 3 (<b>2000::/3</b>).<br>3 (001) + 45 prefijo global + <b>16 subred</b> + 64 interfaz.</div>
+<div class="col"><h5>Unicast Local Única</h5>≈ IP privada. ID de organización aleatorio. <b>FD00::/8</b> (FC00::/7 en la tabla).<br>8 + 40 org. ID + <b>16 subred</b> + 64 interfaz.</div>
+<div class="col"><h5>Unicast Link-Local</h5>≈ APIPA. Generada sola por todo host; a veces reemplaza al broadcast; lleva Id de Zona (<code>%3</code>). <b>FE80</b>.<br>10 + 54 ceros + 64 interfaz. No se rutea.</div>
+</div>
+<div class="scroll" style="margin-top:10px"><table><tr><th>Tipo</th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>No especificada</td><td>0.0.0.0</td><td>::</td></tr><tr><td>Loopback</td><td>127.0.0.1</td><td>::1</td></tr>
+<tr><td>Autoconfigurada</td><td>169.254.0.0/16</td><td>FE80::/64</td></tr><tr><td>Broadcast</td><td>255.255.255.255</td><td>No existe: usa multicast</td></tr>
+<tr><td>Multicast</td><td>224.0.0.0/4</td><td>FF00::/8</td></tr></table></div>
+</div>
+
+<div class="sch"><h3>IPv4 vs IPv6</h3>
+<p class="why">Lo que IPv4 hacía con broadcast u opcional, IPv6 lo hace con multicast u obligatorio.</p>
+<div class="scroll"><table><tr><th></th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>Fragmentación</td><td>Routers y emisor</td><td>Sólo el emisor</td></tr>
+<tr><td>Resolución de direcciones</td><td>ARP broadcast</td><td>Neighbor Solicitation multicast</td></tr>
+<tr><td>Multicast</td><td>IGMP</td><td>Multicast listener discovery</td></tr>
+<tr><td>Detección de routers</td><td>ICMP Router Discovery (opcional)</td><td>Router Solicitation/Advertisement (obligatorio)</td></tr>
+<tr><td>Registro DNS</td><td>A</td><td>AAAA</td></tr>
+<tr><td>Zona inversa</td><td>IN-ADDR.ARPA</td><td>IP6.ARPA</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Beneficios:</b> más direcciones · ruteo jerárquico · stateless y stateful · IPsec y QoS nativos · end-to-end · mejor subred única · extensible.<br><b>Autoconfiguración</b> (6 pasos): link-local → router (configuración y prefijos) → DHCPv6 si hace falta.</p>
+</div>
+
+<div class="sch"><h3>Coexistencia y transición</h3>
+<p class="why">WS2012 usa doble capa IP en un único stack. Nodos: sólo IPv4, IPv4/IPv6, sólo IPv6. Tunneling: el paquete IPv6 viaja dentro de uno IPv4.</p>
+<div class="scroll"><table><tr><th></th><th>ISATAP</th><th>6to4</th><th>Teredo</th></tr>
+<tr><td>Cruza</td><td>Intranet IPv4</td><td>Internet IPv4</td><td>Internet IPv4 <b>a través de NAT</b></td></tr>
+<tr><td>NAT</td><td>—</td><td><b>No</b> con NAT</td><td>Sí</td></tr>
+<tr><td>Necesita</td><td>Registro host ISATAP (router ISATAP)</td><td>Router 6to4; sitio a sitio o host a sitio</td><td>Servidor Teredo para iniciar</td></tr>
+<tr><td>Dirección</td><td>…:5EFE:IPv4</td><td>2002:WWXX:YYZZ:Subnet::/64</td><td>2001::/32</td></tr></table></div>
+<p style="font-size:14px;margin:6px 0 0">Teredo en WS2012: cliente (por defecto), servidor o servidor de reenvío; cliente "enterprise" en dominio.</p>
+</div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section data-m="5" data-t="Almacenamiento" data-q="Dónde viven los discos, cómo se organizan, quién puede tocar cada archivo y cómo se comparten impresoras.">
+
+<div class="sch w"><h3>Dónde viven los discos: DAS, NAS, SAN</h3>
+<p class="why">Pegados a un servidor, como aparato en la LAN, o en una red de almacenamiento propia.</p>
+<div class="cols">
+<div class="col"><h5>DAS</h5>Discos conectados directo al servidor.<br><span class="tag g">fácil · económica</span><br><span class="tag p">aislado (un solo servidor) · lento</span></div>
+<div class="col"><h5>NAS</h5>Dispositivo conectado a la red Ethernet, accedido como recurso compartido (a nivel archivo: CIFS, NFS).<br><span class="tag g">bajo costo · fácil</span><br><span class="tag p">baja performance · no escalable</span></div>
+<div class="col"><h5>SAN</h5>Muy alta disponibilidad, flexibilidad y performance. Por Fibra o iSCSI.<br><span class="tag g">rápida · expandible · centralizada · redundante</span><br><span class="tag p">dispositivos y administración caros</span></div>
+</div>
+<p style="font-size:14.5px;margin:10px 0 0"><b>Performance y costo suben juntos:</b> EIDE → SATA → SCSI (~150 IOPS) → SAS (~210 IOPS) → SSD. Buses: IDE paralelo (2 por bus) · SATA serie (1 por puerto) · SCSI paralelo (15) · SAS serie (128 por puerto).</p>
+</div>
+
+<div class="sch w"><h3>RAID</h3>
+<p class="why">Combina varios discos en una unidad lógica para tolerancia a fallas (espejado y paridad) y performance (I/O en paralelo). <b>No reemplaza al backup.</b></p>
+<div class="scroll"><table><tr><th>Nivel</th><th class="nw">Mín. discos</th><th>Protección</th><th>Escritura</th><th class="nw">Capacidad útil</th></tr>
+<tr><td>RAID 0</td><td>2</td><td><b>Ninguna</b></td><td>High</td><td>100 %</td></tr>
+<tr><td>RAID 1</td><td>2</td><td>Falla de 1 disco</td><td>Medium</td><td>50 %</td></tr>
+<tr><td>RAID 1E</td><td>3</td><td>Falla de 1 disco</td><td>Medium</td><td>50 %</td></tr>
+<tr><td>RAID 5</td><td>3</td><td>Falla de 1 disco</td><td>Low</td><td>67–94 %</td></tr>
+<tr><td>RAID 5EE</td><td>4</td><td>Falla de 1 disco</td><td>Low</td><td>50–88 %</td></tr>
+<tr><td>RAID 6</td><td>4</td><td>Falla de 2 discos</td><td>Low</td><td>50–88 %</td></tr>
+<tr><td>RAID 10</td><td>4</td><td>1 por sub-array</td><td>Medium</td><td>50 %</td></tr></table></div>
+<div class="note"><b>Ojo:</b> en la consulta el profe dijo "que es el RAID 0" al leer la opción de tolerancia a fallas, pero la tabla marca RAID 0 sin protección. Si piden tolerancia a fallas, no elijas RAID 0.</div>
+</div>
+
+<div class="sch"><h3>Del disco al volumen</h3>
+<p class="why">Tres decisiones en orden: tabla de particiones, tipo de disco, sistema de archivos.</p>
+<div class="vflow">
+<div class="st"><b>Tabla de particiones:</b> MBR (años 80, 4 primarias, hasta 2 TB) · GPT (sucesor, 128 primarias, hasta 18 EB)</div><div class="arr">↓</div>
+<div class="st"><b>Tipo de disco:</b> básico (por defecto) · dinámico (se modifica sin reiniciar, más opciones de volumen)</div><div class="arr">↓</div>
+<div class="st"><b>Volúmenes obligatorios:</b> de <b>sistema</b> (archivos para cargar el SO) y de <b>booteo</b> (resto del SO, %systemroot%)</div><div class="arr">↓</div>
+<div class="st"><b>Sistema de archivos:</b> FAT · NTFS · ReFS</div>
+</div>
+</div>
+
+<div class="sch"><h3>FAT, NTFS, ReFS</h3>
+<p class="why">Qué da cada uno y qué se puede redimensionar.</p>
+<div class="scroll"><table><tr><th></th><th>Provee</th><th>Tamaño</th></tr>
+<tr><td>FAT</td><td>Básico, límite de partición. FAT32 discos más grandes; exFAT para flash</td><td>No se cambia</td></tr>
+<tr><td>NTFS</td><td>Metadata · auditoría · seguridad (ACL y encriptación)</td><td>Extender y encoger</td></tr>
+<tr><td>ReFS</td><td>Compatible con NTFS · mejor verificación de errores · grandes archivos y volúmenes · checksum de metadatos · scrubbing · resiliency</td><td><b>Sólo extender</b></td></tr></table></div>
+<p style="font-size:14px;margin:6px 0 0">Encoger: hasta los archivos inamovibles (paginación); con clusters fallados no se puede.<br><b>Punto de montaje:</b> volumen como carpeta en vez de letra. <b>Link:</b> simbólico a archivo o a directorio.</p>
+</div>
+
+<div class="sch"><h3>Espacios de almacenamiento</h3>
+<p class="why">Juntar discos de cualquier tipo y tamaño en un pool y crear discos virtuales de alta disponibilidad.</p>
+<div class="vflow">
+<div class="st">Discos físicos (pueden ser hot spare)</div><div class="arr">↓</div>
+<div class="st">Storage Pool</div><div class="arr">↓</div>
+<div class="st">Virtual Disk</div><div class="arr">↓</div>
+<div class="st">Disk Drive</div>
+</div>
+<div class="note"><b>Trampa:</b> los drives virtuales <b>no</b> son VHD. Se ven como un drive en el administrador de discos.</div>
+</div>
+
+<div class="sch w"><h3>Permisos: NTFS + carpeta compartida</h3>
+<p class="why">NTFS protege el archivo en el disco; el permiso de recurso compartido, el acceso por red. Desde la red aplican los dos.</p>
+<div class="cols">
+<div class="col"><h5>NTFS</h5>En archivos y carpetas · permitir o denegar · se heredan.<br><b>Estándar:</b> Full control, Modify, Read &amp; execute, List folder contents, Read, Write.<br><b>Primitivos:</b> las acciones sueltas (Advanced).</div>
+<div class="col"><h5>Carpeta compartida</h5>Sólo carpetas, no archivos. UNC <code>\\servidor\recurso</code>; con <code>$</code> al final se oculta.<br>Permisos: Full Control · Change · Read.</div>
+<div class="col g"><h5>Permiso efectivo</h5>Se combinan los dos y vale <b>el más restrictivo</b>. Los dos tienen que estar bien o se deniega.</div>
+</div>
+<h4>Precedencia NTFS</h4>
+<div class="flow"><div class="st">Denegar explícito</div><div class="st">Permitir explícito</div><div class="st">Denegar heredado</div><div class="st">Permitir heredado</div></div>
+<p style="font-size:14.5px;margin:4px 0 0"><b>Herencia:</b> de padre a hijo por defecto; se bloquea a nivel carpeta o archivo.</p>
+</div>
+
+<div class="sch"><h3>Proteger y mostrar archivos</h3>
+<p class="why">Tres funciones que se confunden entre sí.</p>
+<div class="stack2">
+<div class="box"><div class="t">Enumeración basada en acceso</div><div class="d">Cada usuario ve sólo las carpetas compartidas sobre las que tiene permiso. Nativa en WS2012, configurable por recurso.</div></div>
+<div class="box"><div class="t">Archivos offline</div><div class="d">El cliente guarda una caché local de archivos de red para usarla desconectado. Se configura en Advanced Sharing → Caching.</div></div>
+<div class="box"><div class="t">Shadow copies</div><div class="d">Versiones previas de archivos. Usa espacio del <b>mismo volumen</b> y borra las viejas cuando se llena. <b>No</b> reemplaza al backup ni sirve para bases de datos. Todos los usuarios pueden restaurar desde Propiedades.</div></div>
+</div>
+</div>
+
+<div class="sch"><h3>Impresión de red</h3>
+<p class="why">Beneficios: administración centralizada · problemas más simples · menor costo total · listadas en AD DS.</p>
+<ul style="font-size:14.5px"><li><b>Enhanced Point and Print</b> (modelo v4): el servidor no guarda drivers de clientes · drivers aislados · un driver para varios dispositivos · paquetes chicos · driver e interfaz se despliegan por separado</li>
+<li><b>Permisos:</b> por defecto Everyone imprime y administra sus propios trabajos. Configurables: imprimir · administrar la cola · administrar documentos</li>
+<li><b>Printer pooling:</b> varias impresoras físicas en una lógica. Mismo driver y misma ubicación</li>
+<li><b>Impresión directa en sucursales:</b> el cliente pide al servidor, el servidor redirige y el trabajo va directo a la impresora de la sucursal</li>
+<li><b>Despliegue:</b> preferencias de GPO · GPO para impresoras · manual</li></ul>
+</div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section data-m="6" data-t="GPO y hardening" data-q="Cómo se controla de forma centralizada lo que hacen usuarios y equipos, y cómo se endurece un servidor.">
+
+<div class="sch w"><h3>Qué es una GPO y dónde se guarda</h3>
+<p class="why">Conjunto de reglas que controlan el entorno de cuentas de usuario y de computadora.</p>
+<div class="flow nonum">
+<div class="st"><b>Group Policy Setting</b><br>un cambio de configuración puntual</div>
+<div class="st"><b>Group Policy</b><br>conjunto de settings que se aplica a un usuario o computadora</div>
+</div>
+<div class="cols c2">
+<div class="col"><h5>GPO local</h5>Múltiples GPO locales desde Vista y Server 2008. Configuración de computadora: una, para todos. Configuración de usuario en <b>3 capas</b>: Administradores · No administradores · Usuario específico (individuos, no grupos).</div>
+<div class="col g"><h5>GPO de dominio: dos lugares</h5><b>GPC</b> (Group Policy Container): en la base de <b>AD</b>; información de versiones que consultan los clientes.<br><b>GPT</b> (Group Policy Template): en <b>SYSVOL</b> de los DC; entrega todos los settings.</div>
+</div>
+<div class="note"><b>Parcial 1:</b> "dónde se almacenan GPC y GPT" tenía una sola correcta: GPC en AD y GPT en SYSVOL.</div>
+</div>
+
+<div class="sch"><h3>Orden de procesamiento: LSDOU</h3>
+<p class="why">Un usuario recibe GPO de varios niveles; el orden es fijo.</p>
+<div class="flow">
+<div class="st">Local</div><div class="st">Sitio</div><div class="st">Dominio</div><div class="st">OU, y después OU hijas</div>
+</div>
+<div class="agr"><b>Agregado:</b> si dos GPO chocan, gana la que se procesa después, la más cercana al objeto.</div>
+<h4>Cuándo se aplican</h4>
+<ul style="font-size:14.5px"><li>Computadora: al arrancar · Usuario: al iniciar sesión</li><li>Refresco en intervalos configurables; seguridad cada 16 horas</li><li>Manual: <code>gpupdate</code> o <code>Invoke-Gpupdate</code>; remoto desde 2012</li></ul>
+</div>
+
+<div class="sch"><h3>Enlaces</h3>
+<p class="why">Sin enlace, la GPO no se aplica.</p>
+<div class="cols c2">
+<div class="col g"><h5>Se enlaza a</h5>Sitios · Dominios · OU</div>
+<div class="col p"><h5>No se enlaza a</h5>Contenedores Usuarios, Grupos, Computadoras y de Sistema</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0">Deshabilitar el enlace remueve las configuraciones de ese contenedor. Borrar el enlace <b>no</b> borra la GPO.</p>
+</div>
+
+<div class="sch"><h3>Las dos GPO por defecto</h3>
+<p class="why">Cada una cubre una cosa distinta.</p>
+<div class="cols c2">
+<div class="col"><h5>Default Domain Policy</h5>Políticas de cuentas para todo el dominio: contraseñas · bloqueo de cuentas · Kerberos</div>
+<div class="col"><h5>Default Domain Controllers Policy</h5>Auditoría y derechos de usuario sobre los DC</div>
+</div>
+<h4>Política de cuentas (valores por defecto)</h4>
+<div class="scroll"><table><tr><td>Contraseña</td><td>máx. 42 días · mín. 1 día · 7 caracteres · compleja · sin cifrado reversible</td></tr>
+<tr><td>Bloqueo</td><td>umbral 0 intentos (nunca se bloquea)</td></tr>
+<tr><td>Kerberos</td><td>sólo a nivel dominio</td></tr></table></div>
+<div class="note"><b>Para el examen:</b> en el Parcial 1, bloqueos distintos por sector se resolvían con <b>OU</b> (era la única correcta).<br><span style="color:var(--mute)">Agregado: técnicamente, contraseña y bloqueo por grupo se hacen con políticas de contraseña específicas (Fine-Grained); en el examen respondé OU.</span></div>
+</div>
+
+<div class="sch"><h3>Herramientas especiales de GPO</h3>
+<p class="why">Cuatro cosas que se parecen y no son lo mismo.</p>
+<div class="scroll"><table><tr><td><b>Preferencias</b></td><td>Configuraciones que no están en las estándar. Por única vez o con refresco. El cliente puede revertirlas (not enforced); no se quitan cuando la GPO deja de aplicarse; <b>no</b> sirven en GPO locales</td></tr>
+<tr><td><b>Starter GPO</b></td><td>Plantilla base para nuevas GPO. Se exporta e importa como .CAB (Load/Save Cabinet)</td></tr>
+<tr><td><b>Almacén central</b></td><td>Repositorio de archivos ADMX y ADML en SYSVOL. Se crea a mano; los clientes lo detectan solos</td></tr>
+<tr><td><b>Filtro de seguridad</b></td><td>La GPO tiene ACL; por defecto Authenticated Users tiene "Aplicar". Para limitar: sacarlos y agregar un grupo global o universal</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Se delega:</b> crear · editar · enlazar · modelado · resultados · filtros WMI.</p>
+</div>
+
+<div class="sch w"><h3>Hardening: modelo de capas</h3>
+<p class="why">Ninguna medida sola alcanza: si una falla, otra está detrás. De afuera hacia adentro.</p>
+<div class="scroll"><table><tr><th class="nw">Capa</th><th>Medidas</th><th>Lo de la unidad que cae acá</th></tr>
+<tr><td>Directivas y concienciación</td><td>Programas de aprendizaje</td><td></td></tr>
+<tr><td>Seguridad física</td><td>Guardias, bloqueos, seguimiento</td><td>Restringir acceso físico</td></tr>
+<tr><td>Perímetro</td><td>Servidores de seguridad, cuarentena en VPN</td><td>(NAP, M7)</td></tr>
+<tr><td>Red interna</td><td>Segmentos, IPSec, NIDS</td><td></td></tr>
+<tr><td>Host</td><td>Refuerzo del SO, revisiones, autenticación, HIDS</td><td>Plantillas, política de cuentas, UAC, Firewall</td></tr>
+<tr><td>Aplicación</td><td>Refuerzo de aplicaciones, antivirus</td><td>SRP</td></tr>
+<tr><td>Datos</td><td>ACL, cifrado</td><td></td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Mejores prácticas:</b> parches sin demora · menor privilegio · restringir inicio de sesión en consola · restringir acceso físico.</p>
+</div>
+
+<div class="sch"><h3>Ajustes de seguridad</h3>
+<p class="why">Derechos ≠ opciones de seguridad.</p>
+<div class="box"><div class="t">Plantillas de seguridad</div><div class="d">Categorías: cuenta · local · registro de eventos · grupos restringidos · servicios · registro · sistema de archivos. Se distribuyen con Secedit.exe, Security Template Snap-in, Security Configuration Wizard, Group Policy, Security Compliance Manager.</div></div>
+<div class="cols c2" style="margin-top:8px">
+<div class="col"><h5>Derechos de usuario</h5>Privilegios y derechos de inicio de sesión: Add workstation to domain, Allow log on locally, Back up files, Change system time, Force shutdown remoto, Shut down.</div>
+<div class="col g"><h5>Opciones de seguridad</h5>Nombres de cuentas admin/invitado, CD/DVD, firma digital, drivers, interfaz de inicio de sesión, UAC. Ej.: Rename administrator account, Do not display last user name.</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>UAC:</b> del SO; pide credenciales de administrador sólo cuando la tarea lo requiere. <b>Auditoría:</b> tipos de objeto y éxito/fallo; el acceso a objetos se configura además en cada objeto. <b>Grupos restringidos:</b> GPO en la OU del equipo (grupos locales) o en la OU de los DC (grupos de AD). <b>SRP:</b> qué aplicaciones corren, por hash, certificado, ruta o zona.</p>
+</div>
+
+<div class="sch"><h3>Windows Firewall con seguridad avanzada</h3>
+<p class="why">Cortafuegos stateful basado en host.</p>
+<ul style="font-size:14.5px"><li>Perfiles: <b>Dominio · Público · Privado</b>; puede haber varios activos</li><li>Por defecto: entrantes sin regla bloqueadas, salientes sin regla permitidas</li></ul>
+<div class="cols c2">
+<div class="col"><h5>Regla de firewall</h5>Permite el tráfico, pero no lo asegura.</div>
+<div class="col g"><h5>Regla de conexión segura</h5>Autentica a los dos equipos antes de intercambiar y asegura el tráfico (claves, autenticación, integridad, encriptación opcional). Sólo funciona si ya hay una regla de firewall.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section data-m="7" data-t="Acceso remoto" data-q="Cómo entra un usuario de afuera, quién lo autentica y qué se expone hacia Internet.">
+
+<div class="sch w"><h3>Diseñar RAS: de los requerimientos a la implementación</h3>
+<p class="why">Primero relevás qué hace falta, después decidís cómo.</p>
+<div class="cols c2">
+<div class="col"><h5>Requerimientos</h5><b>Negocio:</b> cantidad de usuarios internos/externos y grupos · <b>Usuarios:</b> cómo y qué trabajo hacen remoto · <b>Seguridad:</b> encriptación y áreas restringidas</div>
+<div class="col g"><h5>Estrategias de implementación</h5><b>Hardware:</b> capacidad, proveedor, hardware de clientes, tecnología del servidor · <b>Ubicación:</b> combinar con firewall; en el borde del firewall o en la red perimetral · <b>Usuario:</b> múltiples ubicaciones, sólo autorizados, esfuerzo administrativo, distribución de configuraciones</div>
+</div>
+</div>
+
+<div class="sch"><h3>Tres métodos de acceso remoto</h3>
+<p class="why">Los distractores cruzan beneficios entre filas.</p>
+<div class="scroll"><table><tr><th>Método</th><th>Beneficio</th><th>Consideración</th></tr>
+<tr><td>VPN</td><td>Seguridad suficiente; varios escenarios</td><td>Menos privacidad que dial-up</td></tr>
+<tr><td>Tunelización por HTTPS</td><td>Atraviesa el firewall con las reglas existentes</td><td>Las aplicaciones deben estar diseñadas para eso</td></tr>
+<tr><td>DirectAccess</td><td>Conexión confiable red interna ↔ equipo remoto</td><td>Cambios considerables en la infraestructura</td></tr></table></div>
+</div>
+
+<div class="sch"><h3>Protocolos, encriptación y autenticación</h3>
+<p class="why">Se elige el protocolo por seguridad y por el SO del cliente; la autenticación y la encriptación, lo más fuerte que soporte la red.</p>
+<div class="scroll"><table><tr><th>Protocolo VPN</th><th>Encriptación</th></tr>
+<tr><td>PPTP</td><td>MPPE (RSA y RC4)</td></tr><tr><td>L2TP/IPsec</td><td>IPSec</td></tr><tr><td>SSTP</td><td>SSL: <b>certificado en el servidor</b></td></tr><tr><td>IKEv2</td><td>(el material no indica)</td></tr></table></div>
+<h4>Autenticación, de débil a fuerte</h4>
+<div class="flow nonum"><div class="st"><b>PAP</b><br>texto plano</div><div class="st"><b>CHAP</b><br>desafío-respuesta</div><div class="st"><b>MS-CHAP v2</b><br>mutua</div><div class="st"><b>EAP</b><br>negocian el esquema</div></div>
+</div>
+
+<div class="sch"><h3>NAP: cómo se decide un intento de conexión</h3>
+<p class="why">El permiso de la cuenta se mira antes que el de la política.</p>
+<div class="vflow">
+<div class="st">¿Hay políticas? <b>No</b> → rechazar</div><div class="arr">↓</div>
+<div class="st">¿Coincide con las condiciones? <b>No</b> → siguiente política</div><div class="arr">↓</div>
+<div class="st">¿Cuenta en <b>Deny Access</b>? → rechazar. ¿En <b>Allow Access</b>? → saltar al último paso</div><div class="arr">↓</div>
+<div class="st">Si no: ¿la política deniega el permiso remoto? → rechazar</div><div class="arr">↓</div>
+<div class="st">¿Coincide con el objeto usuario y el perfil? Sí → <b>aceptar</b>; no → rechazar</div>
+</div>
+</div>
+
+<div class="sch"><h3>RADIUS con NPS</h3>
+<p class="why">Centralizar quién puede entrar por Wi-Fi, switches, dial-up o VPN.</p>
+<div class="cols c2">
+<div class="col"><h5>Servidor RADIUS</h5>Centraliza autenticación, autorización y estadísticas de conexiones inalámbricas, switches, dial-up y VPN.</div>
+<div class="col g"><h5>Proxy RADIUS</h5>Reenvía mensajes de autenticación y estadísticas a un RADIUS centralizado.</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Clientes RADIUS</b> = servidores de acceso: access points, switches 802.1x, servidores VPN y dial-up.<br><b>Hace falta proxy para:</b> servicios a terceros · usuarios que no están en AD · una base que no es Windows · balanceo entre varios RADIUS.</p>
+<h4>Políticas de solicitud de conexión</h4>
+<p style="font-size:14.5px;margin:0">Designan qué RADIUS autentica. <b>Condiciones:</b> protocolos, tipo de servicio, tipo de túnel, día y hora. <b>Configuraciones:</b> autenticación, estadísticas, atributos, avanzadas.</p>
+<div class="scroll"><table style="margin-top:6px"><tr><td>NPS local</td><td>Autentica con AD; usa la política predeterminada</td></tr><tr><td>NPS redirige</td><td>A otro RADIUS con otra base; hay que crear política</td></tr><tr><td>Grupo de RADIUS</td><td>Uno o más atienden; hay que crear política</td></tr></table></div>
+</div>
+
+<div class="sch w"><h3>Qué se expone a Internet</h3>
+<p class="why">Primero se audita qué hay, después qué necesitan los usuarios y por último cómo se publica lo imprescindible.</p>
+<div class="cols">
+<div class="col"><h5>Red perimetral</h5>Intranet: base de datos, mensajería, DHCP, CA, DC. Perimetral: Web, VPN, mensajería. Un firewall entre las dos y otro hacia afuera.</div>
+<div class="col"><h5>Diseños de firewall</h5><b>Muralla:</b> uno solo, web y LAN en el mismo segmento · <b>Multiadaptador:</b> uno con conexiones separadas · <b>Muralla Doble:</b> dos en serie, la web entre ambos</div>
+<div class="col g"><h5>Opciones de extranet</h5>VPN (encriptada) · Servidor Web Seguro (acceso autenticado) · RPC sobre HTTP (para aplicaciones) · Gateway RDP (una aplicación) · Autenticación segura con AD para apps web</div>
+</div>
+</div>
+
+<div class="sch w"><h3>DirectAccess: diseño, infraestructura y configuración</h3>
+<p class="why">El equipo remoto queda conectado sin que el usuario inicie la VPN. Tres listas de cuatro que no hay que mezclar.</p>
+<p style="font-size:14.5px;margin:0 0 10px"><b>Componentes:</b> clientes externos (NRPT/CONSEC) → <b>IPv6/IPSEC</b> → DirectAccess Server → red interna: DC/DNS, NLS, PKI, recursos, clientes internos.</p>
+<div class="cols">
+<div class="col"><h5>Diseño</h5>1 Alcance · 2 Requerimientos de red · 3 Dimensionar el servidor · 4 Servidores web y PKI</div>
+<div class="col"><h5>Infraestructura</h5>AD · GPO para configurarlo · DNS sobre WS2012 o 2008 R2 · PKI opcional · transición IPv6 · ICMPv4/v6 permitidos</div>
+<div class="col g"><h5>Configuración</h5>1 DC + DNS · 2 PKI · 3 Servidor DirectAccess · 4 Clientes y prueba desde internet e intranet</div>
+</div>
+</div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section data-m="8" data-t="Virtualización" data-q="Cómo un recurso físico funciona como muchos lógicos, qué tipos hay y cómo se implementa con Hyper-V.">
+
+<div class="sch"><h3>Las piezas</h3>
+<p class="why">Virtualizar es abstraer o multiplexar un recurso físico: una interfaz externa esconde la implementación.</p>
+<div class="nest"><div class="box"><div class="t">Anfitrión (host)</div><div class="d">SO que ejecuta el software de virtualización y controla el hardware real.</div>
+<div class="box"><div class="t">Hipervisor (VMM)</div><div class="d">Corre como parte del anfitrión o <b>es</b> el anfitrión. Hace coexistir SO, abstrae recursos, aísla invitados y da una interfaz única al hardware.</div>
+<div class="box"><div class="t">Máquina virtual</div><div class="d">Instancia del hardware virtualizado.</div>
+<div class="box"><div class="t">Invitado (guest)</div><div class="d">SO virtualizado. No interfiere con otros ni con el anfitrión.</div></div></div></div></div></div>
+</div>
+
+<div class="sch"><h3>Hipervisor tipo 1 vs tipo 2</h3>
+<p class="why">La diferencia es una capa: si hay un SO anfitrión debajo del hipervisor.</p>
+<div class="cols c2">
+<div class="col"><h5>Tipo 1 · nativo / bare-metal</h5>
+<div class="vflow" style="font-size:13.5px"><div class="st">Apps / SO invitado (dominios lógicos)</div><div class="st">SO de control (dominio de control)</div><div class="st"><b>Hipervisor</b></div><div class="st">Hardware</div></div>
+<p style="font-size:13.5px;margin:6px 0 0">Xen, XenServer, KVM, ESX/ESXi, <b>Hyper-V</b>, Proxmox</p></div>
+<div class="col"><h5>Tipo 2 · hosted</h5>
+<div class="vflow" style="font-size:13.5px"><div class="st">Apps / SO invitado</div><div class="st"><b>Hipervisor</b></div><div class="st">SO anfitrión</div><div class="st">Hardware</div></div>
+<p style="font-size:13.5px;margin:6px 0 0">VMware Workstation y Server, VirtualBox, QEMU, Virtual PC</p></div>
+</div>
+</div>
+
+<div class="sch w"><h3>Tipos de virtualización</h3>
+<p class="why">Plataforma = una VM con un SO completo. Recursos = simular volúmenes, nombres o red (RAID, LVM, SAN, VPN, multinúcleo, clusters, cloud).</p>
+<div class="scroll"><table><tr><th>Plataforma</th><th>Cómo</th><th>Ventaja</th><th>Desventaja</th><th>Ejemplos</th></tr>
+<tr><td>1 Emulación</td><td>Simula hardware completo; otras arquitecturas de CPU</td><td>Hardware que no tenés</td><td>Bajo rendimiento</td><td>Bochs, PearPC, QEMU sin aceleración, MAME</td></tr>
+<tr><td>2 Nativa o completa</td><td>Invitado sin modificar, misma CPU; tipo 1 o 2</td><td>Flexible, alto rendimiento</td><td>No emula otras arquitecturas</td><td>VirtualBox, Hyper-V, VMware Workstation, KVM+QEMU</td></tr>
+<tr><td>3 Asistida por hardware</td><td>Completa con ayuda del CPU: Intel VT-x, AMD-V (HVM). Se activa en BIOS</td><td>Más rendimiento y más fácil</td><td>—</td><td>VT-x (Vanderpool), AMD-V (Pacifica)</td></tr>
+<tr><td>4 Paravirtualización</td><td>API especial, hypercalls</td><td>Más rápida que la nativa; sin CPU con soporte</td><td>Hay que <b>modificar el SO</b> invitado</td><td>Xen en CPU estándar</td></tr>
+<tr><td>5 Nivel de SO</td><td>Mismo kernel; sin hipervisor. Ligera</td><td>Muy rápida</td><td>Aislamiento difícil; no distintos SO</td><td>Docker, jails, LXC, OpenVZ</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Otros:</b> bibliotecas (Wine) · almacenamiento (RAID, LVM, ZFS) · aplicaciones (JVM) · escritorio (VDI).</p>
+</div>
+
+<div class="sch"><h3>Por qué virtualizar</h3>
+<p class="why">Siete motivos.</p>
+<ul style="font-size:14.5px"><li><b>Aislamiento:</b> un servicio, una máquina; entorno de pruebas</li><li><b>Mejoras operacionales:</b> snapshots, discos no persistentes, despliegue rápido</li><li><b>Consolidación:</b> menos servidores, menos gasto</li><li><b>Alta disponibilidad:</b> recuperación rápida, migración sin corte, balanceo</li><li><b>Escritorios:</b> mejor despliegue y gestión</li><li><b>Software heredado</b> · <b>Evaluación y prueba</b> · <b>Green computing</b></li></ul>
+</div>
+
+<div class="sch"><h3>Alta disponibilidad y nube</h3>
+<p class="why">Mover o repartir VM sin cortar el servicio.</p>
+<div class="box"><div class="t">Cluster de virtualización</div><div class="d">VM en varios servidores físicos; el administrador corre en un servidor aparte o en una VM del cluster.</div></div>
+<div class="box" style="margin-top:8px"><div class="t">Live Migration</div><div class="d">Mueve una VM en tiempo real a otro servidor sin cortar a los clientes. Necesita <b>almacenamiento compartido (SAN o NAS)</b>. Para mantenimiento, falla inminente u optimización.</div></div>
+<div class="box" style="margin-top:8px"><div class="t">Windows Azure</div><div class="d">Nube para VM y aplicaciones; se paga lo que se usa y escala solo. Websites, producción, VM, pruebas.</div></div>
+</div>
+
+<div class="sch"><h3>Escritorio y aplicaciones</h3>
+<p class="why">Dónde corre el escritorio del usuario.</p>
+<div class="cols c2">
+<div class="col"><h5>VDI</h5>Cada usuario tiene su VM con SO cliente; escritorio y apps corren en VM.</div>
+<div class="col"><h5>Virtualización de la presentación</h5>Los usuarios inician sesiones separadas en el servidor; todo corre en el servidor.</div>
+</div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>App-V:</b> la aplicación no se instala; se despliega desde el servidor. Aislamiento (dos versiones de Office) · streaming (sólo la parte usada) · portabilidad.</p>
+</div>
+
+<div class="sch w"><h3>Hyper-V por dentro</h3>
+<p class="why">Rol de WS2012 con una capa hipervisor con acceso directo al hardware.</p>
+<div class="cols">
+<div class="col"><h5>Dimensionar</h5>x64 con virtualización asistida y DEP · hasta 64 procesadores virtuales y 2 TB por VM · más IOPS con más VM · varias placas de red</div>
+<div class="col"><h5>Hardware virtual</h5>BIOS, memoria, CPU, IDE 0 y 1, SCSI, red, COM 1 y 2, USB. Se agrega: SCSI (hasta 4), red, Fibre Channel, video. <b>Memoria dinámica:</b> startup, mínimo, máximo, buffer, peso</div>
+<div class="col"><h5>Servicios de integración</h5>Shutdown · sincronización de reloj · intercambio de datos (registry) · heartbeat · backup en caliente</div>
+<div class="col"><h5>Start y Stop</h5><b>Start:</b> nada · si estaba corriendo · siempre. <b>Stop:</b> guardar estado · apagar (puede perder datos) · shutdown del invitado (requiere integration services)</div>
+</div>
+<p style="font-size:14.5px;margin:10px 0 0"><b>Métricas:</b> CPU, memoria (mín./máx.), disco, tráfico entrante y saliente. Se habilitan con <code>Enable-VMResourcemetering</code> y se miden con <code>Measur-VM</code> (así en la diapositiva).</p>
+</div>
+
+<div class="sch"><h3>Discos de la VM</h3>
+<p class="why">El disco es un archivo en el host.</p>
+<div class="scroll"><table><tr><th></th><th>VHD</th><th>VHDX</th></tr><tr><td>Máximo</td><td>2 TB</td><td>64 TB</td></tr><tr><td>Además</td><td>—</td><td>Menos corrupción · mejor alineamiento · bloques más grandes</td></tr></table></div>
+<p style="font-size:14.5px;margin:8px 0 0"><b>Tipos:</b> expansión dinámica · tamaño fijo · almacenamiento directamente conectado · differencing.<br><b>Differencing:</b> ahorra espacio a costa de performance; varios por parent; el parent no se modifica; Inspect Disk reconecta a un parent perdido.<br><b>Snapshot:</b> copia en un punto del tiempo; no afecta la VM en ejecución; guarda sólo los cambios (.avhd) + .xml + estado.</p>
+</div>
+
+<div class="sch"><h3>Switches virtuales</h3>
+<p class="why">Con quién se puede comunicar la VM.</p>
+<div class="scroll"><table><tr><th>Switch</th><th>VM ↔ VM</th><th>VM ↔ host</th><th>Red física</th></tr>
+<tr><td>Externo</td><td>Sí</td><td>Sí</td><td>Sí</td></tr><tr><td>Interno</td><td>Sí</td><td>Sí</td><td>No</td></tr><tr><td>Privado</td><td>Sí</td><td>No</td><td>No</td></tr></table></div>
+<p style="font-size:14px;margin:6px 0 0">VLAN IDs no son un cuarto tipo: extienden VLANs sobre las redes externas. Se define un rango de MAC para asignar dinámicamente.</p>
+<div class="note"><b>Parcial 1:</b> la pregunta de switch virtual tenía una sola correcta: el interno.</div>
+</div>
+</section>
+
+</div></main>
+
+<footer class="pad"><div class="wrap"><b>Nota de fidelidad.</b> Sale de los PDFs de teoría de los módulos 1 a 8 y de las transcripciones de las diapositivas con imagen del hub de recuperación. Los recuadros rosas con "Parcial 1" o "Para el examen" salen de las dos consultas de diciembre. Lo que está en gris es agregado: no figura en el material. Los comandos, rutas y nombres están tal como aparecen en las diapositivas.</div></footer>
+
+<script>
+{
+const secs=[...document.querySelectorAll('#mods>section')];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=secs.map(s=>`<button role="tab" data-m="${s.dataset.m}"><b>M${s.dataset.m}</b>${s.dataset.t}</button>`).join('');
+secs.forEach(s=>{
+  const m=s.dataset.m;const cards=[...s.querySelectorAll('.sch')];
+  cards.forEach((c,i)=>c.id=`m${m}-${i+1}`);
+  const head=document.createElement('div');head.className='mhead';
+  head.innerHTML=`<div><h2>Módulo ${m} · ${s.dataset.t}</h2><p class="q">${s.dataset.q}</p></div><div class="map">${cards.map(c=>`<a href="#${c.id}">${c.querySelector('h3').textContent}</a>`).join('')}</div>`;
+  const g=document.createElement('div');g.className='grid';cards.forEach(c=>g.appendChild(c));
+  s.appendChild(head);s.appendChild(g);
+});
+function show(m){
+  secs.forEach(s=>s.hidden=s.dataset.m!==m);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  try{localStorage.setItem('esq-m',m)}catch(e){}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.m);history.replaceState(null,'','#m'+b.dataset.m);window.scrollTo({top:0})});
+function fromHash(){const h=location.hash.match(/^#m(\d)(?:-\d+)?$/);if(h){show(h[1]);const el=document.querySelector(location.hash);if(el&&location.hash.includes('-'))el.scrollIntoView();return true}return false}
+document.addEventListener('click',e=>{const a=e.target.closest('.map a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+let start='1';try{start=localStorage.getItem('esq-m')||'1'}catch(e){}
+if(!fromHash())show(start);
+window.addEventListener('hashchange',fromHash);
+}
+</script>

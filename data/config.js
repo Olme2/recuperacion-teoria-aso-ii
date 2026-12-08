@@ -3,6 +3,7 @@ HUB.configurar({
  "subtitulo": "Teórico · jueves 10/12 · FACET-UNT",
  "materia": "Administración de Sistemas Operativos II",
  "titularInicio": "Recuperatorio teórico, jueves 10",
+ "enlaces": [{"texto": "Esquemas por módulo", "desc": "La teoría de los 8 módulos ordenada en esquemas: categorías, jerarquías, flujos y trampas.", "url": "esquemas/", "k": "▦"}],
  "ledeInicio": "Formato del parcial real: enunciado, 4 o 5 opciones, y no te dicen cuántas son correctas. En el primer parcial la mayoría tenía una sola. Empezá por la unidad Parcial 1 corregido y después hacé los módulos en frío.",
  "ayudaQuiz": "“Formato del parcial” son preguntas como las del parcial real: no se indica cuántas opciones son correctas (puede ser una, dos o tres) y hay que marcar todas las correctas y ninguna incorrecta. Al corregir te dice cuántas había.",
  "ledeDesarrollo": "El recuperatorio es multiple choice: esto no se toma así, pero escribir de memoria sigue siendo la mejor forma de fijar los conceptos.",
